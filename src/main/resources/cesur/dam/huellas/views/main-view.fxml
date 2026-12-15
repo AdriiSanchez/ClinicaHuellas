@@ -69,6 +69,7 @@
             <children>
                 <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" styleClass="boton-secundario" text="Eliminar" />
                 <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#nuevaMascota" styleClass="boton-destacado" text="+ Nueva mascota" />
             </children>
         </HBox>
     </bottom>

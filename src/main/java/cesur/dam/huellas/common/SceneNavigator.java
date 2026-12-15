@@ -1,6 +1,7 @@
 package cesur.dam.huellas.common;
 
 import cesur.dam.huellas.HuellasApp;
+import cesur.dam.huellas.controllers.AltaController;
 import cesur.dam.huellas.controllers.MainController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -22,6 +23,7 @@ public class SceneNavigator {
         fxmlLoader.setControllerFactory(type -> {
             switch (fxml) {
                 case "main-view.fxml":  return new MainController();
+                case "alta-view.fxml":  return new AltaController();
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });

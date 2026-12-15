@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="640.0" prefWidth="960.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cesur.dam.huellas.controllers.AltaController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="cabecera">
+            <children>
+                <ImageView fitHeight="64.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../img/logo.png" />
+                    </image>
+                </ImageView>
+                <Label styleClass="titulo" text="Alta de mascota" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="alumno" text="Adrián Sánchez Muñoz" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="TOP_CENTER">
+            <children>
+                <VBox maxWidth="560.0" spacing="15.0" styleClass="tarjeta">
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos de la nueva mascota" />
+                        <GridPane hgap="15.0" vgap="12.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="160.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Nombre *" />
+                                <TextField fx:id="txtNombre" promptText="Ej.: Luna" GridPane.columnIndex="1" />
+                                <Label text="Especie *" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbEspecie" maxWidth="Infinity" promptText="Selecciona una especie" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Fecha de nacimiento" GridPane.rowIndex="2" />
+                                <DatePicker fx:id="dpNacimiento" maxWidth="Infinity" promptText="Elige en el calendario" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Dueño *" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtDueno" promptText="Nombre y apellidos" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <Label text="Teléfono" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtTelefono" promptText="Solo números, máx. 9" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            </children>
+                        </GridPane>
+                        <Label styleClass="ayuda" text="* Campos obligatorios" />
+                        <Label fx:id="lblError" maxWidth="Infinity" styleClass="mensaje-error" wrapText="true" />
+                    </children>
+                </VBox>
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="25.0" />
+            </padding>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="barra-botones">
+            <children>
+                <Button mnemonicParsing="false" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button defaultButton="true" mnemonicParsing="false" onAction="#guardar" styleClass="boton-destacado" text="Guardar mascota" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

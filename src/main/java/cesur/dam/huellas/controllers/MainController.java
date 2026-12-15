@@ -1,6 +1,7 @@
 package cesur.dam.huellas.controllers;
 
 import cesur.dam.huellas.common.AppContext;
+import cesur.dam.huellas.common.SceneNavigator;
 import cesur.dam.huellas.models.Mascota;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
@@ -131,5 +132,10 @@ public class MainController implements Initializable {
             facturado += mascota.getTotalFacturado();
         }
         lblFacturado.setText(String.format("%.2f €", facturado));
+    }
+
+    @FXML
+    public void nuevaMascota(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Alta de mascota");
     }
 }
