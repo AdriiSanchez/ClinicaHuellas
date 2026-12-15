@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="640.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cesur.dam.huellas.controllers.MainController">
-    <center>
-        <Label text="Clínica Huellas" />
-    </center>
+<BorderPane prefHeight="640.0" prefWidth="960.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cesur.dam.huellas.controllers.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="cabecera">
+            <children>
+                <ImageView fitHeight="64.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../img/logo.png" />
+                    </image>
+                </ImageView>
+                <Label styleClass="titulo" text="Mascotas" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="alumno" text="Adrián Sánchez Muñoz" />
+            </children>
+        </HBox>
+    </top>
 </BorderPane>

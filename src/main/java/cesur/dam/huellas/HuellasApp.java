@@ -7,6 +7,7 @@ import cesur.dam.huellas.models.Visita;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
@@ -16,6 +17,10 @@ public class HuellasApp extends Application {
     @Override
     public void start(Stage stage) {
         AppContext.getInstance().put("mascotas", cargarDatosEjemplo());
+
+        stage.getIcons().add(new Image(HuellasApp.class.getResourceAsStream("img/icono.png")));
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
 
         SceneNavigator.setStage(stage);
         SceneNavigator.navigateToInjection("main-view.fxml", "Mascotas");
