@@ -45,6 +45,8 @@ public class MainController implements Initializable {
     private Label lblEspecies;
     @FXML
     private Label lblFacturado;
+    @FXML
+    private Label lblVisitas;
 
     private ObservableList<Mascota> mascotas;
 
@@ -137,11 +139,14 @@ public class MainController implements Initializable {
         }
         lblEspecies.setText(especies.trim());
 
+        int numVisitas = 0;
         double facturado = 0;
         for (Mascota mascota : mascotas) {
+            numVisitas += mascota.getVisitas().size();
             facturado += mascota.getTotalFacturado();
         }
         lblFacturado.setText(String.format("%.2f €", facturado));
+        lblVisitas.setText("Visitas: " + numVisitas);
     }
 
     @FXML

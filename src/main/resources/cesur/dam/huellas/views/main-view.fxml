@@ -58,6 +58,7 @@
                 <Separator />
                 <Label styleClass="etiqueta-dato" text="Total facturado" />
                 <Label fx:id="lblFacturado" styleClass="total" />
+                <Label fx:id="lblVisitas" />
             </children>
             <BorderPane.margin>
                 <Insets bottom="15.0" right="20.0" top="15.0" />
