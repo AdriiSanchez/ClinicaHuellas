@@ -24,6 +24,15 @@
     <center>
         <VBox spacing="12.0">
             <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscar" promptText="Escribe parte del nombre..." HBox.hgrow="ALWAYS" />
+                        <Label text="Especie:" />
+                        <ComboBox fx:id="cmbEspecie" prefWidth="140.0" />
+                        <Button mnemonicParsing="false" onAction="#limpiarFiltros" styleClass="boton-secundario" text="Limpiar filtros" />
+                    </children>
+                </HBox>
                 <TableView fx:id="tblMascotas" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colNombre" text="Nombre" />
