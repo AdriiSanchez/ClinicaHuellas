@@ -36,6 +36,8 @@ public class MainController implements Initializable {
     @FXML
     private TableColumn<Mascota, String> colDueno;
     @FXML
+    private Button btnFicha;
+    @FXML
     private Button btnEliminar;
     @FXML
     private Label lblTotal;
@@ -62,9 +64,17 @@ public class MainController implements Initializable {
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
         cmbEspecie.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
+        btnFicha.setDisable(true);
         btnEliminar.setDisable(true);
         tblMascotas.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
+            btnFicha.setDisable(newSelection == null);
             btnEliminar.setDisable(newSelection == null);
+        });
+
+        tblMascotas.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && tblMascotas.getSelectionModel().getSelectedItem() != null) {
+                abrirFicha(null);
+            }
         });
 
         filtrar();
@@ -132,6 +142,13 @@ public class MainController implements Initializable {
             facturado += mascota.getTotalFacturado();
         }
         lblFacturado.setText(String.format("%.2f €", facturado));
+    }
+
+    @FXML
+    public void abrirFicha(ActionEvent actionEvent) {
+        Mascota mascota = tblMascotas.getSelectionModel().getSelectedItem();
+        AppContext.getInstance().put("mascota", mascota);
+        SceneNavigator.navigateToInjection("ficha-view.fxml", "Ficha de " + mascota.getNombre());
     }
 
     @FXML
