@@ -7,6 +7,9 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -14,6 +17,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
@@ -30,6 +34,8 @@ public class MainController implements Initializable {
     private TableColumn<Mascota, String> colEspecie;
     @FXML
     private TableColumn<Mascota, String> colDueno;
+    @FXML
+    private Button btnEliminar;
 
     private ObservableList<Mascota> mascotas;
 
@@ -48,6 +54,11 @@ public class MainController implements Initializable {
 
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
         cmbEspecie.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
+
+        btnEliminar.setDisable(true);
+        tblMascotas.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
+            btnEliminar.setDisable(newSelection == null);
+        });
 
         filtrar();
     }
@@ -70,5 +81,25 @@ public class MainController implements Initializable {
     public void limpiarFiltros(ActionEvent actionEvent) {
         txtBuscar.clear();
         cmbEspecie.getSelectionModel().selectFirst();
+    }
+
+    @FXML
+    public void eliminar(ActionEvent actionEvent) {
+        Mascota mascota = tblMascotas.getSelectionModel().getSelectedItem();
+        if (mascota == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Eliminar mascota");
+        alert.setHeaderText("¿Seguro que quieres eliminar a " + mascota.getNombre() + "?");
+        alert.setContentText("Se borrarán también sus " + mascota.getVisitas().size()
+                + " visitas. Esta acción no se puede deshacer.");
+
+        Optional<ButtonType> respuesta = alert.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            mascotas.remove(mascota);
+            filtrar();
+        }
     }
 }
