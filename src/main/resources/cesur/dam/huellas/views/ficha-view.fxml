@@ -64,6 +64,20 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
+                <VBox spacing="10.0" styleClass="tarjeta">
+                    <children>
+                        <Label styleClass="subtitulo" text="Registrar visita" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <DatePicker fx:id="dpFecha" prefWidth="150.0" />
+                                <TextField fx:id="txtMotivo" promptText="Motivo (vacunación, revisión...)" HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="txtImporte" prefWidth="110.0" promptText="Importe €" />
+                                <Button defaultButton="true" mnemonicParsing="false" onAction="#registrarVisita" styleClass="boton-destacado" text="Registrar visita" />
+                            </children>
+                        </HBox>
+                        <Label fx:id="lblError" maxWidth="Infinity" styleClass="mensaje-error" wrapText="true" />
+                    </children>
+                </VBox>
             </children>
             <padding>
                 <Insets bottom="15.0" left="15.0" right="20.0" top="15.0" />
