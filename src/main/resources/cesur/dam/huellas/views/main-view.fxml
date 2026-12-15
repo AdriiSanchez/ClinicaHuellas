@@ -45,10 +45,25 @@
                 </TableView>
             </children>
             <padding>
-                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                <Insets bottom="15.0" left="20.0" right="10.0" top="15.0" />
             </padding>
         </VBox>
     </center>
+    <right>
+        <VBox prefWidth="220.0" spacing="8.0" styleClass="tarjeta">
+            <children>
+                <Label styleClass="subtitulo" text="Resumen" />
+                <Label fx:id="lblTotal" styleClass="valor-dato" />
+                <Label fx:id="lblEspecies" />
+                <Separator />
+                <Label styleClass="etiqueta-dato" text="Total facturado" />
+                <Label fx:id="lblFacturado" styleClass="total" />
+            </children>
+            <BorderPane.margin>
+                <Insets bottom="15.0" right="20.0" top="15.0" />
+            </BorderPane.margin>
+        </VBox>
+    </right>
     <bottom>
         <HBox alignment="CENTER_LEFT" styleClass="barra-botones">
             <children>

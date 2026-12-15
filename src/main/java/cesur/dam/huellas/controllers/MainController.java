@@ -36,6 +36,12 @@ public class MainController implements Initializable {
     private TableColumn<Mascota, String> colDueno;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblTotal;
+    @FXML
+    private Label lblEspecies;
+    @FXML
+    private Label lblFacturado;
 
     private ObservableList<Mascota> mascotas;
 
@@ -61,6 +67,7 @@ public class MainController implements Initializable {
         });
 
         filtrar();
+        actualizarResumen();
     }
 
     private void filtrar() {
@@ -100,6 +107,29 @@ public class MainController implements Initializable {
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             mascotas.remove(mascota);
             filtrar();
+            actualizarResumen();
         }
+    }
+
+    private void actualizarResumen() {
+        lblTotal.setText("Total: " + mascotas.size() + " mascotas");
+
+        String especies = "";
+        for (String especie : Mascota.ESPECIES) {
+            int contador = 0;
+            for (Mascota mascota : mascotas) {
+                if (mascota.getEspecie().equals(especie)) {
+                    contador++;
+                }
+            }
+            especies += especie + ": " + contador + "\n";
+        }
+        lblEspecies.setText(especies.trim());
+
+        double facturado = 0;
+        for (Mascota mascota : mascotas) {
+            facturado += mascota.getTotalFacturado();
+        }
+        lblFacturado.setText(String.format("%.2f €", facturado));
     }
 }
